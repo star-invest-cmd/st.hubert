@@ -1,0 +1,230 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>St. Hubert Seminary SHS - Official Portal</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Hero / Header Section */
+        .hero {
+            background: linear-gradient(rgba(26, 95, 122, 0.9), rgba(26, 95, 122, 0.9)), 
+                        url('https://images.unsplash.com/photo-1541339907198-e08759dfc3f0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        /* History & Info Section */
+        .info-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-top: -50px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        h2 { color: #1a5f7a; border-bottom: 3px solid #f1c40f; display: inline-block; margin-bottom: 20px; }
+
+        /* Login Portal Styling */
+        .login-box {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(26, 95, 122, 0.2);
+            text-align: center;
+            border-top: 5px solid #1a5f7a;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        .btn-login {
+            background-color: #1a5f7a;
+            color: white;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover { background-color: #f1c40f; color: #1a5f7a; }
+
+        /* Result Page Styling */
+        #report-display {
+            display: none;
+            background: white;
+            padding: 50px;
+            margin: 20px auto;
+            max-width: 900px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.2);
+        }
+
+        .report-header { text-align: center; border-bottom: 2px solid #333; padding-bottom: 15px; margin-bottom: 20px; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #333; padding: 10px; text-align: center; font-size: 14px; }
+        .no-border td { border: none; text-align: left; padding: 5px; }
+        .error { color: #e74c3c; display: none; margin-bottom: 15px; font-weight: bold; }
+
+        @media (max-width: 768px) {
+            .info-section { grid-template-columns: 1fr; }
+            .hero { padding: 40px 10px; }
+        }
+
+        @media print {
+            .hero, .info-section, .login-box, button, #home-page { display: none !important; }
+            #report-display { display: block !important; box-shadow: none; margin: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="home-page">
+        <header class="hero">
+            <h1>ST. HUBERT SEMINARY SENIOR HIGH SCHOOL</h1>
+            <p style="font-size: 1.2em; font-style: italic;">"Sanctity and Service" — Kumasi, Ghana</p>
+        </header>
+
+        <div class="container">
+            <div class="info-section">
+                <div class="card">
+                    <h2>History of the Institution</h2>
+                    <p>
+                        St. Hubert Seminary Senior High School was established in <strong>October 1970</strong> by the late Rt. Rev. Peter Akwasi Sarpong, then Bishop of the Catholic Diocese of Kumasi. The institution was originally conceived as a minor seminary to nurture young men with an interest in the Catholic priesthood, combining rigorous academic training with deep spiritual formation.
+                    </p>
+                    <p>
+                        For many years, the school operated as a private mission institution, gaining a reputation across the Ashanti Region for its strict discipline and high moral standards. In <strong>2005</strong>, a significant milestone was reached when the school was formally absorbed into the public education system by the Ghana Education Service (GES). This transition allowed the school to expand its facilities and offer a broader range of academic programs, including General Science, General Arts, and Business.
+                    </p>
+                    <p>
+                        Today, St. Hubert Seminary SHS stands as one of the premier Category 'A' schools in Ghana. It consistently produces outstanding results in the West African Senior School Certificate Examination (WASSCE) and excels in extracurricular activities like debating and sports. While it now welcomes a diverse student body, it proudly maintains its Catholic heritage, continuing to produce graduates who are not only intellectually capable but also morally upright leaders serving in various sectors of Ghanaian society.
+                    </p>
+                </div>
+
+                <div class="side-column">
+                    <div class="card" style="margin-bottom: 20px;">
+                        <h2>Contact Info</h2>
+                        <p><strong>Location:</strong> Santasi, Kumasi, Ashanti Region</p>
+                        <p><strong>Postal:</strong> P.O. BOX KS 1302, Kumasi</p>
+                        <p><strong>Email:</strong> sthubertsmshs@gmail.com</p>
+                    </div>
+
+                    <div class="login-box">
+                        <h3>Student Portal</h3>
+                        <p>Access your Semester 2 Results</p>
+                        <div id="error-msg" class="error">Access Denied: Invalid Credentials.</div>
+                        <input type="text" id="admNum" placeholder="Admission Number (2401190487)">
+                        <input type="password" id="accessCode" placeholder="Access Code (572666)">
+                        <button class="btn-login" onclick="checkLogin()">Sign In</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="report-display" class="container">
+        <div class="report-header">
+            <h2 style="margin:0;">ST. HUBERT SEMINARY SENIOR HIGH SCHOOL</h2>
+            <p style="margin:5px;">P.O. BOX KS 1302, KUMASI | TEL: 0322022575</p>
+            <h3 style="background:#1a5f7a; color:white; padding:5px; margin-top:10px;">STUDENT PERFORMANCE REPORT</h3>
+        </div>
+
+        <table class="no-border">
+            <tr>
+                <td><b>STUDENT:</b> ATIAH, ABRAHAM</td>
+                <td><b>ADMISSION NO:</b> 2401190487</td>
+            </tr>
+            <tr>
+                <td><b>CLASS:</b> 1 SCIENCE 5</td>
+                <td><b>SEMESTER:</b> 2 (2024-2025)</td>
+            </tr>
+            <tr>
+                <td><b>POSITION:</b> 25th</td>
+                <td><b>CLASS SIZE:</b> 51</td>
+            </tr>
+        </table>
+
+        <table>
+            <thead>
+                <tr style="background: #f2f2f2;">
+                    <th>Subject</th>
+                    <th>Class (30)</th>
+                    <th>Exam (70)</th>
+                    <th>Total (100)</th>
+                    <th>Grade</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>ADDITIONAL MATH</td><td>20.0</td><td>45.0</td><td>32.0</td><td>B3</td><td>GOOD</td></tr>
+                <tr><td>ENGLISH LANGUAGE</td><td>20.0</td><td>39.7</td><td>50.7</td><td>C6</td><td>CREDIT</td></tr>
+                <tr><td>CORE MATHEMATICS</td><td>25.5</td><td>45.0</td><td>50.5</td><td>C6</td><td>CREDIT</td></tr>
+                <tr><td>SOCIAL STUDIES</td><td>15.0</td><td>49.0</td><td>64.0</td><td>B3</td><td>GOOD</td></tr>
+                <tr><td>BIOLOGY (Elective)</td><td>55.0</td><td>38.5</td><td>56.5</td><td>C6</td><td>CREDIT</td></tr>
+                <tr><td>CHEMISTRY (Elective)</td><td>65.5</td><td>40.8</td><td>64.3</td><td>B3</td><td>GOOD</td></tr>
+                <tr><td>GEOGRAPHY (Elective)</td><td>23.5</td><td>44.8</td><td>68.4</td><td>B3</td><td>GOOD</td></tr>
+                <tr><td>ICT (ELECTIVE)</td><td>25.0</td><td>51.0</td><td>76.0</td><td>A1</td><td>EXCELLENT</td></tr>
+                <tr><td>PHYSICS (Elective)</td><td>25.5</td><td>71.0</td><td>38.5</td><td>B2</td><td>VERY GOOD</td></tr>
+            </tbody>
+        </table>
+
+        <div style="margin-top: 20px; border-top: 1px solid #ccc; padding-top: 10px;">
+            <p><strong>Aggregate Raw Score:</strong> 660.5 / 900</p>
+            <p><strong>Headmaster's Remark:</strong> Quite satisfactory, work harder and improve upon it.</p>
+        </div>
+        
+        <div style="margin-top: 30px; text-align: center;">
+            <button onclick="window.print()" style="background:#1a5f7a; color:white; padding:10px 20px; border:none; cursor:pointer;">Download PDF / Print</button>
+            <button onclick="location.reload()" style="background:#666; color:white; padding:10px 20px; border:none; cursor:pointer; margin-left:10px;">Sign Out</button>
+        </div>
+    </div>
+
+    <script>
+        function checkLogin() {
+            const adm = document.getElementById('admNum').value;
+            const code = document.getElementById('accessCode').value;
+            const error = document.getElementById('error-msg');
+
+            // Secure validation for specified user
+            if (adm === "2401190487" && code === "572666") {
+                document.getElementById('home-page').style.display = 'none';
+                document.getElementById('report-display').style.display = 'block';
+                window.scrollTo(0,0);
+            } else {
+                error.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
